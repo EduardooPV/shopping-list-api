@@ -1,6 +1,8 @@
 name: Checks
 
 on:
+  push:
+    branches: [master]
   pull_request:
     types: [opened, reopened, synchronize]
 
@@ -29,6 +31,9 @@ jobs:
 
       - name: Check Prettier formatting
         run: npm run format:check
+
+      - name: Build
+        run: npm run build
 
   unit-test:
     name: Unit Tests
