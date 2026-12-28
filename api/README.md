@@ -39,17 +39,17 @@ A documentação é gerada com OpenAPI 3 e renderizada pelo Scalar em `/docs`.
 
 ## Stack
 
-| Camada          | Tecnologia                                     |
-| --------------- | ---------------------------------------------- |
-| Runtime         | Node.js 18+ com TypeScript 5 (strict)          |
-| HTTP            | Módulo nativo `node:http` (sem framework)      |
-| Banco de dados  | Prisma ORM + PostgreSQL 16                     |
-| Testes          | Jest + ts-jest (unitários)                     |
-| Documentação    | OpenAPI 3 + Scalar (`GET /docs`)               |
-| Observabilidade | Prometheus + Grafana                           |
-| Qualidade       | ESLint + Prettier + Husky + lint-staged        |
-| CI/CD           | GitHub Actions                                 |
-| Infraestrutura  | Docker Compose + Kubernetes (Kind)             |
+| Camada          | Tecnologia                                |
+| --------------- | ----------------------------------------- |
+| Runtime         | Node.js 18+ com TypeScript 5 (strict)     |
+| HTTP            | Módulo nativo `node:http` (sem framework) |
+| Banco de dados  | Prisma ORM + PostgreSQL 16                |
+| Testes          | Jest + ts-jest (unitários)                |
+| Documentação    | OpenAPI 3 + Scalar (`GET /docs`)          |
+| Observabilidade | Prometheus + Grafana                      |
+| Qualidade       | ESLint + Prettier + Husky + lint-staged   |
+| CI/CD           | GitHub Actions                            |
+| Infraestrutura  | Docker Compose + Kubernetes (Kind)        |
 
 ---
 
@@ -72,26 +72,26 @@ src/
 
 ### Módulos de domínio
 
-| Módulo     | Responsabilidade                                      |
-|------------|-------------------------------------------------------|
-| `users`    | CRUD de usuário, hash de senha com bcryptjs           |
-| `auth`     | Login, logout, refresh token via cookie HttpOnly      |
-| `shopping` | CRUD de listas de compras (paginado)                  |
-| `item`     | CRUD de itens dentro de uma lista                     |
+| Módulo     | Responsabilidade                                 |
+| ---------- | ------------------------------------------------ |
+| `users`    | CRUD de usuário, hash de senha com bcryptjs      |
+| `auth`     | Login, logout, refresh token via cookie HttpOnly |
+| `shopping` | CRUD de listas de compras (paginado)             |
+| `item`     | CRUD de itens dentro de uma lista                |
 
 ### Padrões implementados
 
-| Padrão             | Onde                                                                   |
-|--------------------|------------------------------------------------------------------------|
+| Padrão             | Onde                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------- |
 | Repository Pattern | `domain/repositories/` → interfaces; `infrastructure/database/` → implementações Prisma |
-| Use Case Pattern   | Cada operação tem seu próprio use case com `execute()`                 |
-| Value Object       | `UserName` — valida, normaliza e congela o valor                       |
-| Entity com UUID    | `User`, `ShoppingList`, `ItemList` geram IDs via `crypto.randomUUID()` |
-| Error Catalog      | `AppError` + `HttpErrorMapper` → converte qualquer erro para `{status, body}` |
-| Middleware Chain   | `App` encadeia `LoggerMiddleware → MetricsRecorderMiddleware → ErrorMiddleware` |
-| Builder / Fluent   | `OpenApiSpecBuilder` constrói o spec OpenAPI programaticamente         |
-| Singleton          | `PrismaClient` instanciado uma vez em `core/database/`                 |
-| ViewModel          | Formata a saída antes de chegar ao controller                          |
+| Use Case Pattern   | Cada operação tem seu próprio use case com `execute()`                                  |
+| Value Object       | `UserName` — valida, normaliza e congela o valor                                        |
+| Entity com UUID    | `User`, `ShoppingList`, `ItemList` geram IDs via `crypto.randomUUID()`                  |
+| Error Catalog      | `AppError` + `HttpErrorMapper` → converte qualquer erro para `{status, body}`           |
+| Middleware Chain   | `App` encadeia `LoggerMiddleware → MetricsRecorderMiddleware → ErrorMiddleware`         |
+| Builder / Fluent   | `OpenApiSpecBuilder` constrói o spec OpenAPI programaticamente                          |
+| Singleton          | `PrismaClient` instanciado uma vez em `core/database/`                                  |
+| ViewModel          | Formata a saída antes de chegar ao controller                                           |
 
 ### HTTP engine — implementado à mão
 
@@ -115,27 +115,27 @@ src/
 
 ## Rotas
 
-| Método | Rota                                    | Auth | Descrição                  |
-|--------|-----------------------------------------|------|----------------------------|
-| POST   | `/users`                                | —    | Criar usuário              |
-| GET    | `/users/me`                             | JWT  | Obter usuário autenticado  |
-| PUT    | `/users/me`                             | JWT  | Atualizar usuário          |
-| DELETE | `/users/me`                             | JWT  | Deletar usuário            |
-| POST   | `/auth/login`                           | —    | Login (retorna tokens)     |
-| POST   | `/auth/logout`                          | JWT  | Logout (limpa refresh)     |
-| POST   | `/auth/refresh`                         | —    | Renovar access token       |
-| POST   | `/shopping-lists`                       | JWT  | Criar lista                |
-| GET    | `/shopping-lists`                       | JWT  | Listar (paginado)          |
-| PUT    | `/shopping-lists/:id`                   | JWT  | Atualizar lista            |
-| DELETE | `/shopping-lists/:id`                   | JWT  | Deletar lista              |
-| GET    | `/shopping-lists/:id`                   | JWT  | Buscar lista por ID        |
-| POST   | `/shopping-lists/:id/items`             | JWT  | Criar item                 |
-| GET    | `/shopping-lists/:id/items`             | JWT  | Listar itens               |
-| PUT    | `/shopping-lists/:id/items/:itemId`     | JWT  | Atualizar item             |
-| DELETE | `/shopping-lists/:id/items/:itemId`     | JWT  | Deletar item               |
-| GET    | `/docs`                                 | —    | UI Scalar (OpenAPI)        |
-| GET    | `/openapi.json`                         | —    | Spec OpenAPI bruta         |
-| GET    | `/metrics`                              | —    | Métricas Prometheus        |
+| Método | Rota                                | Auth | Descrição                 |
+| ------ | ----------------------------------- | ---- | ------------------------- |
+| POST   | `/users`                            | —    | Criar usuário             |
+| GET    | `/users/me`                         | JWT  | Obter usuário autenticado |
+| PUT    | `/users/me`                         | JWT  | Atualizar usuário         |
+| DELETE | `/users/me`                         | JWT  | Deletar usuário           |
+| POST   | `/auth/login`                       | —    | Login (retorna tokens)    |
+| POST   | `/auth/logout`                      | JWT  | Logout (limpa refresh)    |
+| POST   | `/auth/refresh`                     | —    | Renovar access token      |
+| POST   | `/shopping-lists`                   | JWT  | Criar lista               |
+| GET    | `/shopping-lists`                   | JWT  | Listar (paginado)         |
+| PUT    | `/shopping-lists/:id`               | JWT  | Atualizar lista           |
+| DELETE | `/shopping-lists/:id`               | JWT  | Deletar lista             |
+| GET    | `/shopping-lists/:id`               | JWT  | Buscar lista por ID       |
+| POST   | `/shopping-lists/:id/items`         | JWT  | Criar item                |
+| GET    | `/shopping-lists/:id/items`         | JWT  | Listar itens              |
+| PUT    | `/shopping-lists/:id/items/:itemId` | JWT  | Atualizar item            |
+| DELETE | `/shopping-lists/:id/items/:itemId` | JWT  | Deletar item              |
+| GET    | `/docs`                             | —    | UI Scalar (OpenAPI)       |
+| GET    | `/openapi.json`                     | —    | Spec OpenAPI bruta        |
+| GET    | `/metrics`                          | —    | Métricas Prometheus       |
 
 ---
 
@@ -162,15 +162,15 @@ npm run dev
 
 ## Variáveis de ambiente
 
-| Variável                  | Obrigatória | Padrão / Exemplo                        |
-|---------------------------|-------------|-----------------------------------------|
-| `DATABASE_URL`            | sim         | `postgresql://postgres:...@localhost/app` |
-| `PORT`                    | não         | `3333`                                  |
-| `NODE_ENV`                | não         | `development`                           |
-| `SECRET_JWT`              | sim         | mín. 25 chars                           |
-| `REFRESH_SECRET_JWT`      | sim         | mín. 25 chars                           |
-| `ACCESS_TOKEN_EXPIRATION` | não         | `15m`                                   |
-| `REFRESH_TOKEN_EXPIRATION`| não         | `7d`                                    |
+| Variável                   | Obrigatória | Padrão / Exemplo                          |
+| -------------------------- | ----------- | ----------------------------------------- |
+| `DATABASE_URL`             | sim         | `postgresql://postgres:...@localhost/app` |
+| `PORT`                     | não         | `3333`                                    |
+| `NODE_ENV`                 | não         | `development`                             |
+| `SECRET_JWT`               | sim         | mín. 25 chars                             |
+| `REFRESH_SECRET_JWT`       | sim         | mín. 25 chars                             |
+| `ACCESS_TOKEN_EXPIRATION`  | não         | `15m`                                     |
+| `REFRESH_TOKEN_EXPIRATION` | não         | `7d`                                      |
 
 Validação feita no boot via Zod (`shared/utils/env.ts`). Em `NODE_ENV=test` os erros são ignorados com valores de fallback.
 
@@ -178,15 +178,15 @@ Validação feita no boot via Zod (`shared/utils/env.ts`). Em `NODE_ENV=test` os
 
 ## Scripts
 
-| Comando              | Descrição                           |
-|----------------------|-------------------------------------|
-| `npm run dev`        | Desenvolvimento com hot reload      |
-| `npm run build`      | Compila TypeScript → `dist/`        |
-| `npm run start`      | Roda a build compilada              |
-| `npm run test:unit`  | Testes unitários com Jest           |
-| `npm run lint`       | ESLint                              |
-| `npm run format`     | Prettier (write)                    |
-| `npm run format:check` | Prettier (check, usado no CI)    |
+| Comando                | Descrição                      |
+| ---------------------- | ------------------------------ |
+| `npm run dev`          | Desenvolvimento com hot reload |
+| `npm run build`        | Compila TypeScript → `dist/`   |
+| `npm run start`        | Roda a build compilada         |
+| `npm run test:unit`    | Testes unitários com Jest      |
+| `npm run lint`         | ESLint                         |
+| `npm run format`       | Prettier (write)               |
+| `npm run format:check` | Prettier (check, usado no CI)  |
 
 ---
 
@@ -239,9 +239,9 @@ O spec é montado programaticamente com `OpenApiSpecBuilder` e cacheado (lazy si
 
 ## CI/CD
 
-| Workflow          | Trigger | O que faz                                              |
-|-------------------|---------|--------------------------------------------------------|
-| `checks.yml`      | PR      | lint, format:check, testes unitários                   |
+| Workflow          | Trigger | O que faz                                                                   |
+| ----------------- | ------- | --------------------------------------------------------------------------- |
+| `checks.yml`      | PR      | lint, format:check, testes unitários                                        |
 | `validate-pr.yml` | PR      | título no padrão `feat/fix/chore/docs/test:`, assignee e label obrigatórios |
 
 ---
